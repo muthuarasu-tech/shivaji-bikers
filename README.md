@@ -1,77 +1,59 @@
-# BikeCare - Bike Service and Repair Management System
+# SHIVAJI BIKERS
 
-A complete, professional bike service and repair management system built with Flask, SQLite, and Bootstrap 5.
+Bike service and repair management system for a motorcycle workshop, built with Flask, SQLite, and Bootstrap 5.
 
 ## Features
 
-- Customer Management
-- Bike Registration
-- Service Job Cards
-- Spare Parts Inventory
-- Labor Charges
-- Billing & Invoicing
-- Payment Management
-- Service History
-- Reports & Analytics
-- Database Viewer (Admin)
-- Backup & Restore
-- User Authentication
+- Secure login (password hashing, session-based access)
+- Dashboard with total jobs, total billed, spare total, and labor total
+- Job entry: customer name, phone, bike name, bike number, bike problem, spare price, labor price
+- All jobs list with search by customer name, phone, bike number, or job number
+- Printable service bills with shop logo
+- Billing page with search and total billed amount
+- SQLite database created automatically on first run
+- Backup folder support
+
+## Requirements
+
+- Python 3.10+
 
 ## Installation
 
-1. Clone or extract the project
-2. Create virtual environment:
 ```bash
 python -m venv venv
-venv\Scripts\activate  # Windows
-source venv/bin/activate  # Linux/Mac
-```
-
-3. Install dependencies:
-```bash
+venv\Scripts\activate        # Windows
+source venv/bin/activate     # Linux / macOS
 pip install -r requirements.txt
 ```
 
-4. Initialize database:
-```bash
-python database/init_db.py
-```
+## Run
 
-5. Run application:
 ```bash
 python app.py
 ```
 
-6. Open browser and go to: http://localhost:5000
+Open http://localhost:5000 in your browser.
 
-## Configuration
+Default login:
 
-Set `SECRET_KEY` to a long, random value before deploying so sessions remain secure across restarts.
-If it is not set, the application generates a temporary key at startup, which invalidates sessions
-when the application restarts.
+- Username: `admin`
+- Password: `admin123`
 
-PowerShell:
-```powershell
-$env:SECRET_KEY = "replace-with-a-long-random-value"
-```
-
-Linux/macOS:
-```bash
-export SECRET_KEY="replace-with-a-long-random-value"
-```
-
-## Default Login
-- Username: admin
-- Password: admin123
-
-**Important:** Change the default password after first login!
+Change the password before using the app for real work.
 
 ## Database
-- SQLite database located at: `instance/bikecare.db`
-- View with DB Browser for SQLite
 
-## Project Structure
-See app.py for full structure
+The SQLite database is created automatically at `instance/sivaji.db` on first run.
+It is ignored by Git so your customer data stays private. Use **DB Browser for SQLite** to open it.
 
-## License
-MIT License
+## Build a Windows executable (optional)
+
+```bash
+python -m PyInstaller --onefile --add-data "templates;templates" --add-data "static;static" app.py
+```
+
+The executable is created in `dist/app.exe`.
+
+## Notes
+
+This app runs a local Flask development server. It is meant for use on the shop computer. To reach it from a phone on the same Wi-Fi, run it and open `http://<computer-ip>:5000`, but only on a trusted network.

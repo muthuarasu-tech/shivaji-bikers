@@ -159,10 +159,21 @@ def view_job(id):
     job = db.execute('SELECT * FROM jobs WHERE id = ?', (id,)).fetchone()
     return render_template('view_job.html', job=job)
 
+JOB_STATUSES = ('Pending', 'In Progress', 'Completed', 'Delivered')
+
+
 @app.route('/update_status/<int:id>', methods=['POST'])
 def update_status(id):
     if 'user_id' not in session:
         return redirect(url_for('login'))
+    status = request.form.get('status', '')
+    if status not in JOB_STATUSES:
+        flash('Invalid status', 'danger')
+        return redirect(url_for('view_job', id=id))
+    db = get_db()
+    db.execute('UPDATE jobs SET status = ? WHERE id = ?', (status, id))
+    db.commit()
+    flash('Job status updated', 'success')
     return redirect(url_for('view_job', id=id))
 
 @app.route('/delete_job/<int:id>')

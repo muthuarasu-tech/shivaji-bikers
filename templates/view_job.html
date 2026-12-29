@@ -26,6 +26,16 @@
         <p><strong>Labor Price:</strong> ₹{{ job.labor_price }}</p>
         <p><strong>Date:</strong> {{ job.date }}</p>
         <p><strong>Notes:</strong> {{ job.notes or '-' }}</p>
+        <p><strong>Status:</strong> {{ job.status or 'Pending' }}</p>
+        <form method="post" action="{{ url_for('update_status', id=job.id) }}" class="d-flex gap-2 align-items-center">
+            <label for="status" class="form-label mb-0">Update status</label>
+            <select name="status" id="status" class="form-select w-auto">
+                {% for s in ['Pending', 'In Progress', 'Completed', 'Delivered'] %}
+                <option value="{{ s }}" {% if (job.status or 'Pending') == s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm">Save</button>
+        </form>
     </div>
 </div>
 {% endblock %}
